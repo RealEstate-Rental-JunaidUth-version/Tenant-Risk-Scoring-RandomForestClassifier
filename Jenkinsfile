@@ -1,8 +1,9 @@
-@Library('Jenkins-shared-library') _
+@Library('my-shared-library') _
 
-mlModelPipeline(
-    appName: 'tenant-risk-scoring-randomforestclassifier',
-    hfRepo: 'saaymo/Tenant-Risk-Scoring-RandomForestClassifier',
+pythonPipeline(
+    dockerUser: 'junaiduthman',
+    appName: 'tenant-risk-scoring',
+    hfRepo: 'JunaidUTH/tenant-risk-scoring',
     modelFiles: [
         [name: 'tenant_risk_model.pkl', targetDir: 'model/models']
     ]
