@@ -86,5 +86,6 @@ def predict_risk_score(data: TenantScoreRequest):
 # --- LANCEMENT ---
 if __name__ == "__main__":
     import uvicorn
-    # Port 8000 pour la cohérence avec le Dockerfile
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    # Get port from environment variable, default to 5000
+    port = int(os.getenv("PORT", 5000))
+    uvicorn.run(app, host="0.0.0.0", port=port)
